@@ -1,0 +1,1882 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AROMANDALA GLOBAL — Botanical Export Intelligence. Eksplorasi kekayaan botani Indonesia dan statistik ekspor berdasarkan data BPS.">
+  <meta name="theme-color" content="#080d0b">
+
+  <title>AROMANDALA GLOBAL — Botanical Export Intelligence</title>
+
+  <!-- FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- STYLESHEET -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- LIBRARIES -->
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+  <script src="https://unpkg.com/globe.gl"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- MAIN SCRIPT -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- =====================================================
+       LOADER
+  ====================================================== -->
+  <div class="loader" id="loader">
+    <div class="loader-content">
+      <div class="loader-symbol">
+        <img src="assets/images/logo-aromandala.jpg" alt="Logo Aromandala Global">
+      </div>
+
+      <p>AROMANDALA GLOBAL</p>
+
+      <div class="loader-line">
+        <span></span>
+      </div>
+
+      <small>BOTANICAL INTELLIGENCE</small>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       BACKGROUND
+  ====================================================== -->
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="noise-overlay"></div>
+
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+  <header class="header" id="header">
+    <div class="container nav-container">
+
+      <a href="#home" class="brand">
+        <span class="brand-symbol">
+          <img src="assets/images/logo-aromandala.jpg" alt="Logo Aromandala Global">
+        </span>
+
+        <span class="brand-text">
+          <strong>AROMANDALA</strong>
+          <small>GLOBAL INTELLIGENCE</small>
+        </span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Buka navigasi"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="navbar" id="navbar">
+        <a href="#home" class="nav-link active">Beranda</a>
+        <a href="#about" class="nav-link">Tentang</a>
+        <a href="#encyclopedia" class="nav-link">Ensiklopedia</a>
+        <a href="#markets" class="nav-link">Pasar Global</a>
+        <a href="#intelligence" class="nav-link">Data Intelijen</a>
+        <a href="#source" class="nav-link">Sumber Data</a>
+      </nav>
+
+      <a href="#intelligence" class="nav-cta">
+        Jelajahi Data <span>↗</span>
+      </a>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+    <section class="hero" id="home">
+
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=2000&q=90"
+          alt="Kekayaan rempah-rempah Indonesia"
+          fetchpriority="high"
+          onerror="this.style.display='none'"
+        >
+      </div>
+
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-container">
+
+        <div class="hero-content reveal">
+
+          <div class="eyebrow">
+            <span class="status-dot"></span>
+            INDONESIAN BOTANICAL DATA
+          </div>
+
+          <h1>
+            The World of<br>
+            <span>Indonesian</span><br>
+            Botanicals.
+          </h1>
+
+          <p class="hero-description">
+            Menjelajahi kekayaan tanaman obat, aromatik, dan rempah Indonesia
+            melalui visualisasi data, pengetahuan botani, dan eksplorasi
+            perdagangan global.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#intelligence" class="btn btn-primary">
+              Explore Intelligence <span>↗</span>
+            </a>
+
+            <a href="#encyclopedia" class="btn btn-outline">
+              Botanical Encyclopedia
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span>DATA PERIOD</span>
+            <strong>2012 — 2025</strong>
+            <i></i>
+            <span>DATA SOURCE</span>
+            <strong>BPS INDONESIA</strong>
+          </div>
+
+        </div>
+
+        <div class="hero-side-note">
+          <span>01 / 04</span>
+          <div></div>
+          <span>BOTANICAL EXPORT INTELLIGENCE</span>
+        </div>
+
+        <div class="hero-bottom">
+          <span>SCROLL TO DISCOVER</span>
+          <span class="scroll-indicator">↓</span>
+          <span>INDONESIA — THE SPICE ARCHIPELAGO</span>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         ABOUT
+    ====================================================== -->
+    <section class="section about-section" id="about">
+      <div class="container">
+
+        <div class="section-top reveal">
+          <span class="section-index">01 — INTRODUCTION</span>
+          <span class="section-caption">A DIGITAL BOTANICAL ARCHIVE</span>
+        </div>
+
+        <div class="about-grid">
+
+          <div class="about-heading reveal">
+            <p class="eyebrow">ABOUT AROMANDALA</p>
+
+            <h2>
+              Nature's wealth.<br>
+              <span>Data's perspective.</span>
+            </h2>
+          </div>
+
+          <div class="about-description reveal">
+
+            <p>
+              Indonesia memiliki kekayaan botani yang mencakup tanaman obat,
+              tanaman aromatik, dan beragam komoditas rempah yang telah
+              menjadi bagian penting dari perdagangan dunia.
+            </p>
+
+            <p>
+              AROMANDALA GLOBAL menghadirkan eksplorasi data ekspor Indonesia
+              dalam satu ruang digital yang menggabungkan informasi botani,
+              visualisasi statistik, dan wawasan perdagangan internasional.
+            </p>
+
+            <a href="#intelligence" class="text-link">
+              Explore the platform <span>↗</span>
+            </a>
+
+          </div>
+
+        </div>
+
+        <div class="about-image reveal">
+
+          <img
+            src="https://images.unsplash.com/photo-1615485500704-8e990f9900f5?auto=format&fit=crop&w=1800&q=85"
+            alt="Kekayaan botani Indonesia"
+            loading="lazy"
+          >
+
+          <div class="about-image-caption">
+            <span>INDONESIAN BOTANICAL HERITAGE</span>
+            <span>ARCHIVE / 001</span>
+          </div>
+
+        </div>
+
+        <div class="about-values">
+
+          <article class="value-card reveal">
+            <span class="value-number">01</span>
+            <h3>Data Exploration</h3>
+            <p>
+              Menjelajahi data ekspor berdasarkan negara tujuan dan periode.
+            </p>
+          </article>
+
+          <article class="value-card reveal">
+            <span class="value-number">02</span>
+            <h3>Visual Intelligence</h3>
+            <p>
+              Mengubah angka menjadi grafik, perbandingan, dan wawasan.
+            </p>
+          </article>
+
+          <article class="value-card reveal">
+            <span class="value-number">03</span>
+            <h3>Botanical Knowledge</h3>
+            <p>
+              Mengenal sembilan komoditas botani pilihan Indonesia.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         SPICE OF THE DAY
+    ====================================================== -->
+    <section class="daily-section" id="daily">
+      <div class="container">
+
+        <div class="daily-card reveal">
+
+          <div class="daily-image">
+            <img
+              id="dailyImage"
+              src="assets/images/jahe.jpg"
+              alt="Sorotan botani harian"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="daily-content">
+
+            <span class="eyebrow">
+              BOTANICAL SPOTLIGHT / DAILY DISCOVERY
+            </span>
+
+            <h2>Spice of <span>the Day.</span></h2>
+
+            <p class="daily-date" id="dailyDate">
+              TODAY'S BOTANICAL DISCOVERY
+            </p>
+
+            <h3 id="dailyName">Discover a Botanical</h3>
+
+            <p id="dailyDescription">
+              Temukan informasi menarik mengenai sembilan komoditas botani
+              pilihan dari Indonesia.
+            </p>
+
+            <a href="#encyclopedia" class="text-link">
+              Explore botanical details <span>↗</span>
+            </a>
+
+          </div>
+
+          <div class="daily-number">01</div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         BOTANICAL ENCYCLOPEDIA
+    ====================================================== -->
+    <section class="section encyclopedia-section" id="encyclopedia">
+      <div class="container">
+
+        <div class="section-top reveal">
+          <span class="section-index">02 — BOTANICAL ENCYCLOPEDIA</span>
+          <span class="section-caption">DISCOVER INDONESIAN PLANTS</span>
+        </div>
+
+        <div class="section-heading-row reveal">
+
+          <div>
+            <p class="eyebrow">THE BOTANICAL COLLECTION</p>
+            <h2>Explore the <span>Botanicals.</span></h2>
+          </div>
+
+          <p>
+            Mengenal identitas, karakteristik, nama ilmiah, bagian tanaman,
+            pengolahan, dan potensi sembilan komoditas botani pilihan.
+          </p>
+
+        </div>
+
+        <!-- SEARCH AND FILTER -->
+        <div class="product-controls reveal">
+
+          <div class="product-search">
+            <span>⌕</span>
+
+            <input
+              type="search"
+              id="productSearch"
+              placeholder="Cari nama tanaman atau nama ilmiah..."
+              aria-label="Cari komoditas botani"
+            >
+          </div>
+
+          <div class="category-filters" id="categoryFilters">
+
+            <button class="category-btn active" data-category="all">
+              All
+            </button>
+
+            <button class="category-btn" data-category="rempah">
+              Rempah
+            </button>
+
+            <button class="category-btn" data-category="obat">
+              Tanaman Obat
+            </button>
+
+            <button class="category-btn" data-category="aromatik">
+              Aromatik
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- PRODUCT COLLECTION -->
+        <div class="products-grid" id="productsGrid">
+
+          <!-- 01 JAHE -->
+          <article class="product-card reveal" data-category="rempah" data-name="jahe ginger zingiber officinale">
+
+            <div class="product-image">
+              <img
+                src="assets/images/jahe.jpg"
+                alt="Jahe dengan rimpang dan daun"
+                loading="lazy"
+              >
+
+              <span class="product-category">SPICE</span>
+              <span class="product-number">01</span>
+            </div>
+
+            <div class="product-info">
+              <span class="product-scientific">Zingiber officinale</span>
+              <h3>Jahe</h3>
+
+              <p>
+                Rimpang aromatik yang dimanfaatkan dalam pangan,
+                minuman, dan berbagai produk olahan.
+              </p>
+
+              <button class="product-detail-btn" data-product="jahe">
+                Explore details <span>↗</span>
+              </button>
+            </div>
+
+          </article>
+
+
+          <!-- 02 KAPULAGA -->
+          <article class="product-card reveal" data-category="rempah" data-name="kapulaga cardamom elettaria cardamomum">
+
+            <div class="product-image">
+              <img
+                src="assets/images/kapulaga.jpg"
+                alt="Buah kapulaga"
+                loading="lazy"
+              >
+
+              <span class="product-category">SPICE</span>
+              <span class="product-number">02</span>
+            </div>
+
+            <div class="product-info">
+              <span class="product-scientific">Elettaria cardamomum</span>
+              <h3>Kapulaga</h3>
+
+              <p>
+                Rempah beraroma khas yang digunakan dalam industri
+                pangan dan berbagai produk olahan.
+              </p>
+
+              <button class="product-detail-btn" data-product="kapulaga">
+                Explore details <span>↗</span>
+              </button>
+            </div>
+
+          </article>
+
+
+          <!-- 03 KUNYIT -->
+          <article class="product-card reveal" data-category="obat" data-name="kunyit turmeric curcuma longa">
+
+            <div class="product-image">
+              <img
+                src="assets/images/kunyit.jpg"
+                alt="Rimpang kunyit"
+                loading="lazy"
+              >
+
+              <span class="product-category">BOTANICAL</span>
+              <span class="product-number">03</span>
+            </div>
+
+            <div class="product-info">
+              <span class="product-scientific">Curcuma longa</span>
+              <h3>Kunyit</h3>
+
+              <p>
+                Tanaman rimpang dengan warna khas yang dimanfaatkan
+                sebagai bahan pangan dan berbagai produk olahan.
+              </p>
+
+              <button class="product-detail-btn" data-product="kunyit">
+                Explore details <span>↗</span>
+              </button>
+            </div>
+
+          </article>
+
+
+          <!-- 04 LADA -->
+          <article class="product-card reveal" data-category="rempah" data-name="lada merica pepper piper nigrum">
+
+            <div class="product-image">
+              <img
+                src="assets/images/lada.jpg"
+                alt="Biji lada atau merica"
+                loading="lazy"
+              >
+
+              <span class="product-category">SPICE</span>
+              <span class="product-number">04</span>
+            </div>
+
+            <div class="product-info">
+              <span class="product-scientific">Piper nigrum</span>
+              <h3>Lada</h3>
+
+              <p>
+                Rempah yang dikenal luas sebagai bumbu dan
+                komoditas perdagangan internasional.
+              </p>
+
+              <button class="product-detail-btn" data-product="lada">
+                Explore details <span>↗</span>
+              </button>
+            </div>
+
+          </article>
+
+
+          <!-- 05 SERAI WANGI -->
+          <article class="product-card reveal" data-category="aromatik" data-name="serai serai wangi citronella cymbopogon nardus">
+
+            <div class="product-image">
+              <img
+                src="assets/images/serai.jpg"
+                alt="Tanaman serai wangi"
+                loading="lazy"
+              >
+
+              <span class="product-category">AROMATIC</span>
+              <span class="product-number">05</span>
+            </div>
+
+            <div class="product-info">
+              <span class="product-scientific">Cymbopogon nardus</span>
+              <h3>Serai Wangi</h3>
+
+              <p>
+                Tanaman aromatik yang dimanfaatkan sebagai
+                bahan baku minyak atsiri.
+              </p>
+
+              <button class="product-detail-btn" data-product="serai-wangi">
+                Explore details <span>↗</span>
+              </button>
+            </div>
+
+          </article>
+
+
+          <!-- 06 VANILI -->
+          <article class="product-card reveal" data-category="aromatik" data-name="vanili vanilla vanilla planifolia">
+
+            <div class="product-image">
+              <img
+                src="assets/images/vanili.jpg"
+                alt="Polong vanili"
+                loading="lazy"
+              >
+
+              <span class="product-category">AROMATIC</span>
+              <span class="product-number">06</span>
+            </div>
+
+            <div class="product-info">
+              <span class="product-scientific">Vanilla planifolia</span>
+              <h3>Vanili</h3>
+
+              <p>
+                Komoditas aromatik bernilai tinggi yang digunakan
+                dalam industri pangan dan wewangian.
+              </p>
+
+              <button class="product-detail-btn" data-product="vanili">
+                Explore details <span>↗</span>
+              </button>
+            </div>
+
+          </article>
+
+
+          <!-- 07 CENGKEH -->
+          <article class="product-card reveal" data-category="rempah" data-name="cengkeh clove syzygium aromaticum">
+
+            <div class="product-image">
+              <img
+                src="assets/images/cengkeh.png"
+                alt="Bunga dan kuncup cengkeh"
+                loading="lazy"
+              >
+
+              <span class="product-category">SPICE</span>
+              <span class="product-number">07</span>
+            </div>
+
+            <div class="product-info">
+              <span class="product-scientific">Syzygium aromaticum</span>
+              <h3>Cengkeh</h3>
+
+              <p>
+                Kuncup bunga aromatik yang digunakan sebagai rempah,
+                bahan industri pangan, dan minyak atsiri.
+              </p>
+
+              <button class="product-detail-btn" data-product="cengkeh">
+                Explore details <span>↗</span>
+              </button>
+            </div>
+
+          </article>
+
+
+          <!-- 08 PALA -->
+          <article class="product-card reveal" data-category="rempah" data-name="pala nutmeg myristica fragrans">
+
+            <div class="product-image">
+              <img
+                src="assets/images/pala.png"
+                alt="Buah dan biji pala"
+                loading="lazy"
+              >
+
+              <span class="product-category">SPICE</span>
+              <span class="product-number">08</span>
+            </div>
+
+            <div class="product-info">
+              <span class="product-scientific">Myristica fragrans</span>
+              <h3>Pala</h3>
+
+              <p>
+                Komoditas rempah tropis yang menghasilkan biji
+                dan fuli dengan aroma khas.
+              </p>
+
+              <button class="product-detail-btn" data-product="pala">
+                Explore details <span>↗</span>
+              </button>
+            </div>
+
+          </article>
+
+
+          <!-- 09 KAYU MANIS -->
+          <article class="product-card reveal" data-category="rempah" data-name="kayu manis cinnamon cinnamomum verum">
+
+            <div class="product-image">
+              <img
+                src="./assets/images/kayu manis.jpg"
+                alt="Kulit batang dan rempah kayu manis"
+                loading="lazy"
+              >
+
+              <span class="product-category">SPICE</span>
+              <span class="product-number">09</span>
+            </div>
+
+            <div class="product-info">
+              <span class="product-scientific">Cinnamomum verum</span>
+              <h3>Kayu Manis</h3>
+
+              <p>
+                Rempah yang berasal dari kulit batang pohon
+                dan memiliki aroma khas.
+              </p>
+
+              <button class="product-detail-btn" data-product="kayu-manis">
+                Explore details <span>↗</span>
+              </button>
+            </div>
+
+          </article>
+
+        </div>
+
+        <p class="product-empty" id="productEmpty" hidden>
+          Komoditas tidak ditemukan. Coba kata kunci lain.
+        </p>
+
+        <p class="section-note">
+          *Informasi botani merupakan konten referensi. Statistik ekspor
+          BPS pada dashboard merupakan data agregat kategori tanaman obat,
+          aromatik, dan rempah-rempah, bukan nilai ekspor masing-masing
+          komoditas dalam ensiklopedia ini.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         GLOBAL MARKETS / GLOBAL COUNTRY EXPLORER
+    ====================================================== -->
+    <section class="section markets-section" id="markets">
+      <div class="container">
+
+        <div class="section-top reveal">
+          <span class="section-index">03 — GLOBAL DESTINATIONS</span>
+          <span class="section-caption">INDONESIA IN INTERNATIONAL TRADE</span>
+        </div>
+
+        <div class="section-heading-row reveal">
+
+          <div>
+            <p class="eyebrow">GLOBAL MARKET NETWORK</p>
+            <h2>Across the <span>World.</span></h2>
+          </div>
+
+          <p>
+            Jelajahi negara-negara di seluruh dunia, kenali informasi
+            geografisnya, dan telusuri catatan ekspor Indonesia
+            berdasarkan dataset BPS.
+          </p>
+
+        </div>
+
+
+        <!-- MARKET OVERVIEW -->
+        <div class="market-overview reveal">
+
+          <div class="market-stat">
+            <span class="market-stat-label">DESTINATION RECORDS</span>
+            <strong id="marketCountryCount">—</strong>
+            <small>Negara dan kategori tujuan dalam dataset</small>
+          </div>
+
+          <div class="market-stat">
+            <span class="market-stat-label">GLOBAL COVERAGE</span>
+            <strong>WORLD</strong>
+            <small>Eksplorasi negara di seluruh dunia</small>
+          </div>
+
+          <div class="market-stat">
+            <span class="market-stat-label">DATA ORIGIN</span>
+            <strong>BPS</strong>
+            <small>Badan Pusat Statistik Indonesia</small>
+          </div>
+
+        </div>
+
+
+        <!-- COUNTRY EXPLORER -->
+        <div class="orbit-layout reveal">
+
+          <!-- GLOBE -->
+          <div class="orbit-visual">
+
+            <div class="orbit-globe" id="globeViz">
+              <div class="globe-loading">
+                <span class="status-dot"></span>
+                <p>Preparing global visualization...</p>
+              </div>
+            </div>
+
+            <div class="orbit-caption">
+              GLOBAL COUNTRY EXPLORER / 3D GEOGRAPHIC NAVIGATION
+            </div>
+
+            <div class="globe-controls">
+
+              <button
+                type="button"
+                class="globe-control-btn"
+                id="orbitReset"
+                aria-label="Reset posisi globe"
+              >
+                <span>↺</span> Reset View
+              </button>
+
+              <span class="globe-control-hint">
+                DRAG TO ROTATE · SCROLL TO ZOOM
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- COUNTRY INFORMATION -->
+          <div class="orbit-details">
+
+            <span class="eyebrow">GLOBAL COUNTRY EXPLORER</span>
+
+            <h3>Discover the <span>world.</span></h3>
+
+            <p>
+              Cari nama negara untuk melihat lokasi geografisnya
+              pada globe 3D dan informasi ekspor Indonesia yang tersedia.
+            </p>
+
+
+            <!-- COUNTRY SEARCH -->
+            <div class="country-search-group">
+
+              <label for="orbitSearch">Search any country</label>
+
+              <div class="country-search-input">
+                <input
+                  type="search"
+                  id="orbitSearch"
+                  list="countrySuggestions"
+                  placeholder="Ketik nama negara..."
+                  autocomplete="off"
+                >
+
+                <button
+                  type="button"
+                  id="orbitSearchButton"
+                  aria-label="Cari negara"
+                >
+                  ↗
+                </button>
+              </div>
+
+              <datalist id="countrySuggestions"></datalist>
+
+            </div>
+
+
+            <!-- REGION FILTER -->
+            <div class="country-region-group">
+
+              <label for="orbitRegion">Explore by region</label>
+
+              <select id="orbitRegion">
+                <option value="all">Semua Kawasan</option>
+                <option value="asia">Asia</option>
+                <option value="africa">Afrika</option>
+                <option value="europe">Eropa</option>
+                <option value="north-america">Amerika Utara</option>
+                <option value="south-america">Amerika Selatan</option>
+                <option value="oceania">Oseania</option>
+                <option value="antarctica">Antarktika</option>
+              </select>
+
+            </div>
+
+
+            <!-- BPS COUNTRY SELECT -->
+            <div class="country-select-group">
+
+              <label for="orbitCountry">
+                Destination from BPS dataset
+              </label>
+
+              <select id="orbitCountry">
+                <option value="">Pilih negara dari data BPS</option>
+              </select>
+
+            </div>
+
+
+            <!-- COUNTRY RESULT -->
+            <div class="orbit-result" id="orbitResult">
+
+              <span>COUNTRY INFORMATION</span>
+
+              <strong id="orbitCountryName">
+                Belum ada negara dipilih
+              </strong>
+
+              <p id="orbitCountryMeta">
+                Cari atau pilih negara untuk memulai eksplorasi.
+              </p>
+
+              <div class="orbit-country-facts">
+
+                <div>
+                  <span>CAPITAL</span>
+                  <strong id="orbitCapital">—</strong>
+                </div>
+
+                <div>
+                  <span>CONTINENT</span>
+                  <strong id="orbitContinent">—</strong>
+                </div>
+
+                <div>
+                  <span>COORDINATES</span>
+                  <strong id="orbitCoordinates">—</strong>
+                </div>
+
+              </div>
+
+              <div class="orbit-export-status" id="orbitExportStatus">
+                <span>EXPORT STATUS</span>
+                <strong>Menunggu pilihan negara</strong>
+              </div>
+
+              <div class="orbit-export-stats" id="orbitExportStats">
+                <p>
+                  Data ekspor akan ditampilkan jika tersedia
+                  dalam dataset BPS.
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <p class="section-note">
+          Informasi geografis digunakan untuk menunjukkan lokasi negara.
+          Status ekspor mengacu pada dataset BPS Indonesia 2012–2025.
+          Keterangan "Belum Melakukan Ekspor" berarti tidak ditemukan
+          catatan negara tersebut dalam dataset yang digunakan, bukan
+          pernyataan bahwa Indonesia tidak pernah mengekspor ke negara itu.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         DATA INTELLIGENCE
+    ====================================================== -->
+    <section class="section intelligence-section" id="intelligence">
+      <div class="container">
+
+        <div class="section-top reveal">
+          <span class="section-index">04 — DATA INTELLIGENCE</span>
+          <span class="section-caption">BPS EXPORT STATISTICS / 2012–2025</span>
+        </div>
+
+
+        <!-- DASHBOARD HEADING -->
+        <div class="dashboard-heading reveal">
+
+          <div>
+            <p class="eyebrow">BOTANICAL EXPORT ANALYTICS</p>
+
+            <h2>
+              Numbers into <span>Intelligence.</span>
+            </h2>
+
+            <p>
+              Dashboard interaktif untuk menganalisis perkembangan
+              ekspor Indonesia berdasarkan negara tujuan dan periode.
+            </p>
+          </div>
+
+          <div class="data-status" id="dataStatus">
+            <span class="status-dot"></span>
+            <span>Loading dataset...</span>
+          </div>
+
+        </div>
+
+
+        <!-- =================================================
+             EXPORT TIME MACHINE
+        ================================================== -->
+        <div class="time-machine reveal">
+
+          <div class="time-machine-heading">
+
+            <div>
+              <span class="eyebrow">TEMPORAL DATA EXPLORER</span>
+              <h3>Export <span>Time Machine.</span></h3>
+            </div>
+
+            <div class="time-year-display" id="timeYearDisplay">
+              2025
+            </div>
+
+          </div>
+
+          <div class="time-controls">
+
+            <label for="timeSlider">
+              Pilih tahun pengamatan
+            </label>
+
+            <input
+              type="range"
+              id="timeSlider"
+              min="2012"
+              max="2025"
+              step="1"
+              value="2025"
+            >
+
+            <div class="time-range">
+              <span>2012</span>
+              <span>2025</span>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- =================================================
+             DASHBOARD FILTERS
+        ================================================== -->
+        <div class="dashboard-filters reveal">
+
+          <div class="filter-group">
+            <label for="yearFilter">Tahun</label>
+
+            <select id="yearFilter">
+              <option value="all">Semua Tahun</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="countrySearch">Negara Tujuan</label>
+
+            <select id="countrySearch">
+              <option value="all">Semua Negara</option>
+            </select>
+          </div>
+
+          <button
+            class="btn btn-outline filter-reset"
+            id="resetFilter"
+            type="button"
+          >
+            Reset Filter ↺
+          </button>
+
+        </div>
+
+
+        <!-- =================================================
+             KPI
+        ================================================== -->
+        <div class="kpi-grid reveal">
+
+          <article class="kpi-card">
+            <span class="kpi-label">TOTAL BERAT BERSIH</span>
+            <strong id="totalWeight">—</strong>
+            <span class="kpi-unit">TON</span>
+            <span class="kpi-foot">Berdasarkan filter aktif</span>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">TOTAL NILAI FOB</span>
+            <strong id="totalFob">—</strong>
+            <span class="kpi-unit">RIBU US$</span>
+            <span class="kpi-foot">Berdasarkan filter aktif</span>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">JUMLAH RECORD</span>
+            <strong id="metricRecords">—</strong>
+            <span class="kpi-unit">RECORDS</span>
+            <span class="kpi-foot">Baris data sesuai filter</span>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">PERIODE DATA</span>
+            <strong id="periodValue">—</strong>
+            <span class="kpi-unit">PERIOD</span>
+            <span class="kpi-foot">Rentang pengamatan</span>
+          </article>
+
+        </div>
+
+
+        <!-- =================================================
+             DATA TABS
+        ================================================== -->
+        <div class="data-tabs reveal">
+
+          <button class="data-tab active" data-view="dashboardPanel">
+            Overview
+          </button>
+
+          <button class="data-tab" data-view="rawPanel">
+            Raw Data
+          </button>
+
+          <button class="data-tab" data-view="processedPanel">
+            Processed Data
+          </button>
+
+          <button class="data-tab" data-view="methodPanel">
+            Methodology
+          </button>
+
+        </div>
+
+
+        <!-- =================================================
+             OVERVIEW PANEL
+        ================================================== -->
+        <div class="dashboard-panel active" id="dashboardPanel">
+
+          <!-- EXPORT CHARTS -->
+          <div class="chart-grid">
+
+            <article class="chart-card chart-large">
+
+              <div class="chart-heading">
+                <div>
+                  <span class="eyebrow">EXPORT PERFORMANCE</span>
+                  <h3>Export Weight Trend</h3>
+                </div>
+
+                <span class="chart-unit">TON</span>
+              </div>
+
+              <div class="chart-container">
+                <canvas id="weightChart"></canvas>
+              </div>
+
+            </article>
+
+
+            <article class="chart-card">
+
+              <div class="chart-heading">
+                <div>
+                  <span class="eyebrow">TRADE VALUE</span>
+                  <h3>FOB Value Trend</h3>
+                </div>
+
+                <span class="chart-unit">THOUSAND US$</span>
+              </div>
+
+              <div class="chart-container">
+                <canvas id="fobChart"></canvas>
+              </div>
+
+            </article>
+
+          </div>
+
+
+          <!-- =================================================
+               TOP EXPORT MARKET + TRADE ANALYST
+          ================================================== -->
+          <div class="analysis-grid">
+
+            <!-- TOP EXPORT MARKET -->
+            <article class="ranking-card">
+
+              <div class="card-heading">
+
+                <div>
+                  <span class="eyebrow">GLOBAL TRADE LEADERBOARD</span>
+                  <h3>Top Export Markets</h3>
+                  <p>
+                    Negara tujuan dengan kontribusi ekspor tertinggi.
+                  </p>
+                </div>
+
+                <span class="ranking-mark">TOP 10</span>
+
+              </div>
+
+
+              <div class="ranking-controls">
+
+                <div class="filter-group">
+                  <label for="rankingMetric">Ranking metric</label>
+
+                  <select id="rankingMetric">
+                    <option value="weight">Berat Bersih</option>
+                    <option value="fob">Nilai FOB</option>
+                  </select>
+                </div>
+
+                <div class="filter-group">
+                  <label for="rankingYear">Tahun pengamatan</label>
+
+                  <select id="rankingYear">
+                    <option value="all">Semua Tahun</option>
+                  </select>
+                </div>
+
+              </div>
+
+
+              <div class="ranking-summary" id="rankingSummary">
+                <span>MARKET RANKING</span>
+                <strong>Menunggu data BPS...</strong>
+              </div>
+
+
+              <div class="ranking-list" id="rankingList">
+                <p class="empty-state">Menunggu data...</p>
+              </div>
+
+              <p class="ranking-note">
+                Peringkat dihitung berdasarkan metrik dan periode
+                yang dipilih.
+              </p>
+
+            </article>
+
+
+            <!-- TRADE ANALYST -->
+            <article class="insights-card">
+
+              <div class="card-heading">
+
+                <div>
+                  <span class="eyebrow">BOTANICAL TRADE INTELLIGENCE</span>
+                  <h3>Trade Analyst</h3>
+                  <p>
+                    Analisis deskriptif berdasarkan statistik ekspor BPS.
+                  </p>
+                </div>
+
+                <span class="analyst-mark">✳</span>
+
+              </div>
+
+
+              <!-- MARKET OVERVIEW -->
+              <div class="analyst-overview">
+
+                <div>
+                  <span>MARKET CONDITION</span>
+                  <strong id="analystMarketCondition">Menunggu data</strong>
+                </div>
+
+                <div>
+                  <span>TOP DESTINATION</span>
+                  <strong id="analystTopDestination">—</strong>
+                </div>
+
+              </div>
+
+
+              <!-- AUTOMATED INSIGHTS -->
+              <div class="growth-insights" id="growthInsights">
+                <p class="empty-state">
+                  Analisis akan muncul setelah data dimuat.
+                </p>
+              </div>
+
+
+              <!-- ANALYST SUMMARY -->
+              <div class="analyst-summary" id="analystSummary">
+                <span>ANALYST SUMMARY</span>
+                <p>
+                  Ringkasan analisis akan tersedia setelah dataset
+                  berhasil diproses.
+                </p>
+              </div>
+
+
+              <p class="analyst-disclaimer">
+                Analisis otomatis bersifat deskriptif dan tidak
+                mewakili prediksi resmi atau rekomendasi investasi.
+              </p>
+
+            </article>
+
+          </div>
+
+
+          <!-- =================================================
+               COUNTRY BATTLE
+          ================================================== -->
+          <article class="comparison-card">
+
+            <div class="card-heading">
+
+              <div>
+                <span class="eyebrow">COUNTRY BATTLE</span>
+                <h3>Compare Export Markets.</h3>
+
+                <p>
+                  Bandingkan performa ekspor dua negara tujuan
+                  berdasarkan data historis.
+                </p>
+              </div>
+
+            </div>
+
+
+            <div class="comparison-controls">
+
+              <div class="filter-group">
+                <label for="compareCountryA">Country A</label>
+
+                <select id="compareCountryA">
+                  <option value="">Pilih negara</option>
+                </select>
+              </div>
+
+              <div class="comparison-versus">
+                VS
+              </div>
+
+              <div class="filter-group">
+                <label for="compareCountryB">Country B</label>
+
+                <select id="compareCountryB">
+                  <option value="">Pilih negara</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="compareYear">Periode</label>
+
+                <select id="compareYear">
+                  <option value="all">Semua Tahun</option>
+                </select>
+              </div>
+
+              <button
+                class="btn btn-primary"
+                id="compareButton"
+                type="button"
+              >
+                Compare Markets ↗
+              </button>
+
+            </div>
+
+
+            <div class="compare-result" id="compareResult">
+              <p class="empty-state">
+                Pilih dua negara untuk memulai perbandingan.
+              </p>
+            </div>
+
+
+            <div class="comparison-chart-container">
+              <canvas id="comparisonChart"></canvas>
+            </div>
+
+          </article>
+
+        </div>
+
+
+        <!-- =================================================
+             RAW DATA PANEL
+        ================================================== -->
+        <div class="dashboard-panel" id="rawPanel">
+
+          <div class="table-heading">
+
+            <div>
+              <span class="eyebrow">ORIGINAL DATA STRUCTURE</span>
+              <h3>Raw Export Data</h3>
+              <p>
+                Data disusun berdasarkan negara tujuan dan tahun.
+              </p>
+            </div>
+
+            <button
+              class="btn btn-outline"
+              id="downloadCsv"
+              type="button"
+            >
+              Download Raw CSV ↓
+            </button>
+
+          </div>
+
+
+          <div class="table-card">
+
+            <div class="table-scroll">
+              <table>
+                <thead id="rawWeightHead"></thead>
+                <tbody id="rawWeightBody"></tbody>
+              </table>
+            </div>
+
+            <div class="table-caption">
+              TABLE 01 — NET WEIGHT / TON
+            </div>
+
+          </div>
+
+
+          <div class="table-card">
+
+            <div class="table-scroll">
+              <table>
+                <thead id="rawFobHead"></thead>
+                <tbody id="rawFobBody"></tbody>
+              </table>
+            </div>
+
+            <div class="table-caption">
+              TABLE 02 — FOB VALUE / THOUSAND US$
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- =================================================
+             PROCESSED DATA PANEL
+        ================================================== -->
+        <div class="dashboard-panel" id="processedPanel">
+
+          <div class="table-heading">
+
+            <div>
+              <span class="eyebrow">FILTERED DATASET</span>
+              <h3>Processed Export Records</h3>
+              <p>
+                Data hasil pemilihan tahun dan negara tujuan.
+              </p>
+            </div>
+
+            <button
+              class="btn btn-outline"
+              id="downloadProcessed"
+              type="button"
+            >
+              Download Processed CSV ↓
+            </button>
+
+          </div>
+
+
+          <div class="table-card">
+
+            <div class="table-toolbar">
+              <span id="recordCount">0 records</span>
+              <span id="tableStatus">Dataset ready</span>
+            </div>
+
+            <div class="table-scroll">
+
+              <table>
+
+                <thead>
+                  <tr>
+                    <th>No.</th>
+                    <th>Negara Tujuan</th>
+                    <th>Tahun</th>
+                    <th>Berat Bersih (ton)</th>
+                    <th>Nilai FOB (ribu US$)</th>
+                  </tr>
+                </thead>
+
+                <tbody id="exportTableBody"></tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- =================================================
+             METHODOLOGY PANEL
+        ================================================== -->
+        <div class="dashboard-panel" id="methodPanel">
+
+          <div class="method-grid">
+
+            <article class="method-card">
+              <span class="method-number">01</span>
+
+              <h3>Data Collection</h3>
+
+              <p>
+                Dataset mengacu pada tabel statistik Badan Pusat
+                Statistik mengenai ekspor tanaman obat, aromatik,
+                dan rempah-rempah menurut negara tujuan utama.
+              </p>
+            </article>
+
+
+            <article class="method-card">
+              <span class="method-number">02</span>
+
+              <h3>Data Processing</h3>
+
+              <p>
+                Data JSON dibaca menggunakan JavaScript, kemudian
+                dikelompokkan berdasarkan tahun dan negara tujuan.
+              </p>
+            </article>
+
+
+            <article class="method-card">
+              <span class="method-number">03</span>
+
+              <h3>Data Visualization</h3>
+
+              <p>
+                Hasil pengolahan disajikan melalui indikator,
+                grafik, ranking, tabel, dan perbandingan.
+              </p>
+            </article>
+
+
+            <article class="method-card">
+              <span class="method-number">04</span>
+
+              <h3>Interpretation</h3>
+
+              <p>
+                Insight dihitung secara otomatis dari data
+                yang tersedia. Hasilnya merupakan analisis
+                deskriptif, bukan prediksi resmi.
+              </p>
+            </article>
+
+          </div>
+
+
+          <div class="method-note">
+
+            <strong>Catatan penting:</strong>
+
+            Data merupakan statistik historis, bukan data perdagangan
+            real-time. Baris "Jumlah" digunakan sebagai total nasional
+            apabila tersedia, sedangkan "Lainnya" tetap diperlakukan
+            sebagai kategori tujuan sebagaimana tercantum dalam dataset.
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         EXPORT CALCULATOR
+    ====================================================== -->
+    <section class="section calculator-section" id="calculator">
+      <div class="container">
+
+        <div class="section-top reveal">
+          <span class="section-index">05 — EXPORT CALCULATOR</span>
+          <span class="section-caption">ESTIMATION TOOL</span>
+        </div>
+
+
+        <div class="calculator-layout reveal">
+
+          <div class="calculator-intro">
+
+            <p class="eyebrow">INTERACTIVE CALCULATION</p>
+
+            <h2>
+              Estimate your <span>export value.</span>
+            </h2>
+
+            <p>
+              Simulasikan estimasi nilai berdasarkan berat komoditas
+              dan harga per ton yang kamu masukkan.
+            </p>
+
+            <div class="calculator-decoration">∑</div>
+
+          </div>
+
+
+          <div class="calculator-card">
+
+            <div class="calculator-field">
+              <label for="calcWeight">
+                Berat komoditas (ton)
+              </label>
+
+              <input
+                type="number"
+                id="calcWeight"
+                min="0"
+                step="any"
+                placeholder="Contoh: 10"
+              >
+            </div>
+
+
+            <div class="calculator-field">
+              <label for="calcPrice">
+                Harga per ton (US$)
+              </label>
+
+              <input
+                type="number"
+                id="calcPrice"
+                min="0"
+                step="any"
+                placeholder="Contoh: 1500"
+              >
+            </div>
+
+
+            <button
+              class="btn btn-primary calculator-button"
+              id="calculateButton"
+              type="button"
+            >
+              Calculate Estimate ↗
+            </button>
+
+
+            <div class="calc-result" id="calcResult">
+
+              <span>ESTIMATED EXPORT VALUE</span>
+
+              <strong>US$ 0</strong>
+
+              <small>
+                Masukkan nilai untuk memulai simulasi.
+              </small>
+
+            </div>
+
+
+            <p class="calculator-disclaimer">
+              *Simulasi menggunakan harga input pengguna, bukan harga
+              pasar resmi atau nilai transaksi aktual.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         SOURCE
+    ====================================================== -->
+    <section class="section source-section" id="source">
+      <div class="container">
+
+        <div class="section-top reveal">
+          <span class="section-index">06 — DATA PROVENANCE</span>
+          <span class="section-caption">TRANSPARENCY & REFERENCES</span>
+        </div>
+
+
+        <div class="source-card reveal">
+
+          <div class="source-content">
+
+            <span class="eyebrow">OFFICIAL DATA REFERENCE</span>
+
+            <h2>
+              Powered by <span>credible data.</span>
+            </h2>
+
+            <p>
+              Dataset utama platform ini merujuk pada publikasi statistik
+              Badan Pusat Statistik (BPS) Indonesia mengenai ekspor tanaman
+              obat, aromatik, dan rempah-rempah menurut negara tujuan utama.
+            </p>
+
+            <a
+              href="https://www.bps.go.id/id/statistics-table/1/MjAxOSMx/ekspor-tanaman-obat-aromatik-dan-rempah-rempah-menurut-negara-tujuan-utama-2012-2025.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Visit Official BPS Source ↗
+            </a>
+
+          </div>
+
+
+          <div class="source-mark">
+
+            <span>BPS</span>
+            <small>BADAN PUSAT STATISTIK</small>
+
+            <div class="source-mark-line"></div>
+
+            <strong>2012—2025</strong>
+            <small>OBSERVATION PERIOD</small>
+
+          </div>
+
+        </div>
+
+
+        <div class="source-details">
+
+          <div>
+            <span>DATASET</span>
+            <strong>ekspor-bps.json</strong>
+          </div>
+
+          <div>
+            <span>DATA FORMAT</span>
+            <strong>JSON</strong>
+          </div>
+
+          <div>
+            <span>PLATFORM</span>
+            <strong>AROMANDALA GLOBAL</strong>
+          </div>
+
+          <div>
+            <span>UPDATE BASIS</span>
+            <strong>DATA BPS TERSEDIA</strong>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         CONTACT
+    ====================================================== -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+
+        <div class="section-top reveal">
+          <span class="section-index">07 — GET IN TOUCH</span>
+          <span class="section-caption">CONNECT WITH THE PROJECT</span>
+        </div>
+
+
+        <div class="contact-grid">
+
+          <div class="contact-intro reveal">
+
+            <p class="eyebrow">LET'S CONNECT</p>
+
+            <h2>
+              Ideas grow<br>
+              through <span>connection.</span>
+            </h2>
+
+            <p>
+              Punya pertanyaan, masukan, atau ide pengembangan
+              mengenai AROMANDALA GLOBAL?
+            </p>
+
+            <div class="contact-signature">
+              <span>PROJECT CREATOR</span>
+              <strong>ALIF FEBRIANTO</strong>
+            </div>
+
+          </div>
+
+
+          <form class="contact-form reveal" id="contactForm">
+
+            <div class="form-row">
+
+              <div class="calculator-field">
+                <label for="contactName">Nama</label>
+
+                <input
+                  type="text"
+                  id="contactName"
+                  placeholder="Nama kamu"
+                  required
+                >
+              </div>
+
+
+              <div class="calculator-field">
+                <label for="contactEmail">Email</label>
+
+                <input
+                  type="email"
+                  id="contactEmail"
+                  placeholder="email@example.com"
+                  required
+                >
+              </div>
+
+            </div>
+
+
+            <div class="calculator-field">
+              <label for="contactSubject">Subjek</label>
+
+              <input
+                type="text"
+                id="contactSubject"
+                placeholder="Subjek pesan"
+                required
+              >
+            </div>
+
+
+            <div class="calculator-field">
+              <label for="contactMessage">Pesan</label>
+
+              <textarea
+                id="contactMessage"
+                rows="5"
+                placeholder="Tulis pesan kamu..."
+                required
+              ></textarea>
+            </div>
+
+
+            <button type="submit" class="btn btn-primary">
+              Prepare Message ↗
+            </button>
+
+            <p
+              class="form-feedback"
+              id="formFeedback"
+              aria-live="polite"
+            ></p>
+
+          </form>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+<!-- ======================================================
+     FOOTER
+====================================================== -->
+<footer class="footer">
+  <div class="container">
+
+    <div class="footer-main">
+
+      <div class="footer-brand-area">
+        <a href="#home" class="brand footer-brand">
+          <span class="brand-symbol">
+            <img src="assets/images/logo-aromandala.jpg"
+                 alt="Logo Aromandala Global">
+          </span>
+
+          <span class="brand-text">
+            <strong>AROMANDALA</strong>
+            <small>GLOBAL INTELLIGENCE</small>
+          </span>
+        </a>
+
+        <p>
+          Exploring Indonesia's botanical wealth
+          through data, knowledge, and technology.
+        </p>
+      </div>
+
+      <a href="#home" class="footer-top-link">
+        BACK TO TOP ↑
+      </a>
+
+    </div>
+
+    <div class="footer-details">
+
+      <div class="footer-detail">
+        <span class="footer-label">DEVELOPMENT</span>
+        <h3>Built with purpose.</h3>
+        <p>
+          Developed by <strong>Alif Febrianto</strong><br>
+          Informatics Study Program<br>
+          STTM ARFA, Bojonegoro.
+        </p>
+      </div>
+
+      <div class="footer-detail">
+        <span class="footer-label">DATA & RESEARCH</span>
+        <h3>Powered by information.</h3>
+        <p>
+          Data source: Badan Pusat Statistik (BPS) Indonesia.<br>
+          Indonesian spice export data, 2012–2025.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="footer-signature">
+      <span>INDONESIAN BOTANICAL HERITAGE</span>
+      <p>Connecting Nature, Data & Global Opportunities.</p>
+    </div>
+
+    <div class="footer-bottom">
+      <span>
+        © <span id="currentYear"></span> AROMANDALA GLOBAL
+      </span>
+
+      <span>DESIGNED & DEVELOPED BY
+        <strong>ALIF FEBRIANTO</strong>
+      </span>
+
+      <span>BOJONEGORO, INDONESIA ✳</span>
+    </div>
+
+  </div>
+</footer>
+
