@@ -1880,3 +1880,68 @@
   </div>
 </footer>
 
+<!-- =====================================================
+     BOTANICAL ENCYCLOPEDIA DETAIL MODAL
+====================================================== -->
+<div id="productModal" class="modal" aria-hidden="true">
+
+  <div class="modal-backdrop" data-close-modal></div>
+
+  <div
+    class="modal-content"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalProductName"
+  >
+
+    <button
+      type="button"
+      id="closeProductModal"
+      class="modal-close"
+      aria-label="Tutup detail tanaman"
+    >&times;</button>
+
+    <div class="modal-image">
+      <img id="modalProductImage" src="" alt="">
+    </div>
+
+    <div class="modal-body">
+
+      <span id="modalProductCategory" class="modal-category"></span>
+
+      <h2 id="modalProductName"></h2>
+
+      <p id="modalProductScientific" class="modal-scientific"></p>
+
+      <div class="modal-description">
+        <h3>Deskripsi Botani</h3>
+        <p id="modalProductDescription"></p>
+      </div>
+
+      <div class="modal-fact">
+        <h3>Fakta Menarik</h3>
+        <p id="modalScientificFact"></p>
+      </div>
+
+      <div class="modal-facts">
+
+        <div>
+          <span>Asal Tanaman</span>
+          <strong id="modalCategoryFact"></strong>
+        </div>
+
+        <div>
+          <span>Bagian Dimanfaatkan</span>
+          <strong id="modalPlantPart"></strong>
+        </div>
+
+        <div>
+          <span>Pemanfaatan</span>
+          <strong id="modalUses"></strong>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
