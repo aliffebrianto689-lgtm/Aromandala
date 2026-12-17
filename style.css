@@ -4013,6 +4013,150 @@ textarea:focus-visible {
   }
 }
 
+/* =========================================================
+   30. BOTANICAL ENCYCLOPEDIA MODAL FIX
+========================================================= */
+
+#productModal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+  place-items: center;
+  padding: 20px;
+}
+
+#productModal.show {
+  display: grid;
+}
+
+#productModal .modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .88);
+  backdrop-filter: blur(10px);
+}
+
+#productModal .modal-content {
+  position: relative;
+  z-index: 2;
+  width: min(850px, 100%);
+  max-height: 90vh;
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--lime-border);
+  border-radius: var(--radius);
+}
+
+#productModal .modal-image {
+  min-height: 450px;
+  overflow: hidden;
+  background: var(--panel-light);
+}
+
+#productModal .modal-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#productModal .modal-body {
+  padding: 40px 30px;
+}
+
+#productModal .modal-body h2 {
+  color: var(--lime);
+  font-family: var(--font-display);
+  font-size: 30px;
+}
+
+#productModal .modal-category {
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+#productModal .modal-scientific {
+  color: var(--gold);
+  font-style: italic;
+}
+
+#productModal .modal-description {
+  margin-top: 22px;
+}
+
+#productModal .modal-description h3,
+#productModal .modal-fact h3 {
+  margin-bottom: 8px;
+  color: var(--lime);
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+
+#productModal .modal-description p,
+#productModal .modal-fact p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+#productModal .modal-fact {
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
+#productModal .modal-facts {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+#productModal .modal-facts div {
+  padding: 13px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
+#productModal .modal-facts span {
+  color: var(--lime);
+}
+
+#productModal .modal-facts strong {
+  color: var(--white);
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  #productModal {
+    padding: 12px;
+    align-items: center;
+  }
+
+  #productModal .modal-content {
+    width: 100%;
+    max-width: 470px;
+    max-height: 92svh;
+    grid-template-columns: 1fr;
+  }
+
+  #productModal .modal-image {
+    height: 210px;
+    min-height: 210px;
+  }
+
+  #productModal .modal-body {
+    padding: 22px;
+  }
+
+  #productModal .modal-body h2 {
+    font-size: 25px;
+  }
+}
 
 /* =========================================================
    END OF AROMANDALA GLOBAL STYLESHEET
