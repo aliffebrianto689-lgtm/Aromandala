@@ -3099,3 +3099,119 @@ document.addEventListener("DOMContentLoaded", () => {
   initializeStaticFeatures();
   loadExportData();
 });
+
+
+
+
+/* =========================================================
+   AROMANDALA GLOBAL
+   MULTI PAGE NAVIGATION
+========================================================= */
+
+function initializePageNavigation() {
+
+    const pageGroups = {
+        home: ["home", "daily"],
+        about: ["about"],
+        encyclopedia: ["encyclopedia"],
+        markets: ["markets"],
+        intelligence: ["intelligence", "calculator"],
+        source: ["source", "contact"]
+    };
+
+    const navbar = document.getElementById("navbar");
+    const menuToggle = document.getElementById("menuToggle");
+    const main = document.querySelector("main");
+
+    if (!navbar || !main) return;
+
+    const sections = [...main.querySelectorAll(":scope > section")];
+    const menuLinks = [...navbar.querySelectorAll(".nav-link")];
+
+    function showPage(pageName, updateHistory = false) {
+
+        if (!pageGroups[pageName]) {
+            pageName = "home";
+        }
+
+        const visibleSections = pageGroups[pageName];
+
+        sections.forEach(section => {
+            const active = visibleSections.includes(section.id);
+
+            section.classList.toggle("page-active", active);
+            section.classList.toggle("page-hidden", !active);
+        });
+
+        menuLinks.forEach(link => {
+            const linkPage = link.getAttribute("href").replace("#", "");
+            const active = linkPage === pageName;
+
+            link.classList.toggle("active", active);
+
+            if (active) {
+                link.setAttribute("aria-current", "page");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
+
+        if (updateHistory) {
+            history.pushState({ page: pageName }, "", "#" + pageName);
+        }
+
+        window.scrollTo(0, 0);
+
+        navbar.classList.remove("active", "open");
+        menuToggle?.classList.remove("active");
+        menuToggle?.setAttribute("aria-expanded", "false");
+    }
+
+    function getPageFromSection(sectionId) {
+        for (const [page, ids] of Object.entries(pageGroups)) {
+            if (ids.includes(sectionId)) {
+                return page;
+            }
+        }
+
+        return null;
+    }
+
+    document.addEventListener("click", function(event) {
+
+        const link = event.target.closest('a[href^="#"]');
+
+        if (!link) return;
+
+        const targetId = link.getAttribute("href").slice(1);
+        const targetPage = getPageFromSection(targetId);
+
+        if (!targetPage) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        showPage(targetPage, true);
+
+    }, true);
+
+    window.addEventListener("popstate", function() {
+        const page = location.hash.replace("#", "");
+        showPage(page, false);
+    });
+
+    const initialPage = location.hash.replace("#", "");
+
+    showPage(
+        pageGroups[initialPage] ? initialPage : "home",
+        false
+    );
+}
+
+/* =========================================================
+   INITIALIZE PAGE NAVIGATION
+========================================================= */
+
+document.addEventListener("DOMContentLoaded", function() {
+    initializePageNavigation();
+});
