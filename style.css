@@ -4158,6 +4158,93 @@ textarea:focus-visible {
   }
 }
 
+
+/* =========================================================
+   PAGE NAVIGATION SYSTEM
+========================================================= */
+
+.section.page-hidden {
+  display: none !important;
+}
+
+.section.page-active {
+  display: block;
+  animation: pageFadeIn 0.45s ease both;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   AROMANDALA GLOBAL — MULTI PAGE SYSTEM
+========================================================= */
+
+/* Sembunyikan halaman yang tidak aktif */
+main > .page-hidden {
+  display: none !important;
+}
+
+/* Halaman aktif */
+main > .page-active {
+  display: block;
+  animation: pageTransition .4s ease both;
+}
+
+@keyframes pageTransition {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Navigasi aktif */
+.navbar .nav-link.active {
+  color: var(--lime);
+}
+
+/* Pastikan halaman tersembunyi tidak mengganggu layout */
+main {
+  min-height: 70vh;
+}
+
+/* =========================================
+   SISTEM NAVIGASI HALAMAN TERPISAH
+========================================= */
+
+main > section.page-hidden {
+    display: none !important;
+}
+
+main > section.page-active {
+    display: block !important;
+    animation: pageFadeIn 0.35s ease;
+}
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 /* =========================================================
    END OF AROMANDALA GLOBAL STYLESHEET
 ========================================================= */
