@@ -3110,14 +3110,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function initializePageNavigation() {
 
-    const pageGroups = {
-        home: ["home", "daily"],
-        about: ["about"],
-        encyclopedia: ["encyclopedia"],
-        markets: ["markets"],
-        intelligence: ["intelligence", "calculator"],
-        source: ["source", "contact"]
-    };
+const pageGroups = {
+    home: ["home", "daily"],
+    about: ["about"],
+    encyclopedia: ["encyclopedia"],
+    markets: ["markets"],
+    intelligence: ["intelligence", "calculator"],
+    source: ["source", "contact"],
+    customer: ["customer"]
+};
 
     const navbar = document.getElementById("navbar");
     const menuToggle = document.getElementById("menuToggle");
@@ -3215,3 +3216,1135 @@ function initializePageNavigation() {
 document.addEventListener("DOMContentLoaded", function() {
     initializePageNavigation();
 });
+
+
+
+/* =========================================================
+   CUSTOMER CENTER SYSTEM
+========================================================= */
+
+function initializeCustomerCenter() {
+
+    const panel = document.getElementById("customerPanel");
+    const title = document.getElementById("customerPanelTitle");
+    const content = document.getElementById("customerPanelContent");
+    const close = document.getElementById("closeCustomerPanel");
+
+    if (!panel || !title || !content || !close) return;
+
+    const commodities = [
+        "Jahe",
+        "Kapulaga",
+        "Kunyit",
+        "Lada",
+        "Serai",
+        "Vanili",
+        "Cengkeh",
+        "Pala",
+        "Kayu Manis"
+    ];
+
+    const productOptions = commodities.map(product =>
+        `<option value="${product}">${product}</option>`
+    ).join("");
+
+    const services = {
+
+        chat: {
+            title: "Customer Support",
+            html: `
+                <div class="customer-chat" id="customerChat">
+                    <div class="customer-message">
+                        Selamat datang di Aromandala Global.
+                        Silakan tanyakan informasi produk,
+                        data BPS, ekspor, atau kemitraan.
+                    </div>
+                </div>
+
+                <form class="customer-form" id="customerChatForm">
+                    <input id="customerChatInput"
+                           placeholder="Tulis pertanyaan Anda..."
+                           required>
+
+                    <button class="customer-action">
+                        Kirim Pesan
+                    </button>
+                </form>
+            `
+        },
+
+        quotation: {
+            title: "Request for Quotation",
+            html: `
+                <form class="customer-form" id="quotationForm">
+
+                    <label>
+                        Nama perusahaan simulasi
+                        <input name="company"
+                               placeholder="Contoh: PT Mitra Botani"
+                               required>
+                    </label>
+
+                    <label>
+                        Komoditas
+                        <select name="product" required>
+                            ${productOptions}
+                        </select>
+                    </label>
+
+                    <label>
+                        Jumlah kebutuhan (kg)
+                        <input type="number"
+                               name="quantity"
+                               min="1"
+                               required>
+                    </label>
+
+                    <label>
+                        Negara tujuan
+                        <input name="country" required>
+                    </label>
+
+                    <label>
+                        Keterangan tambahan
+                        <textarea name="notes"></textarea>
+                    </label>
+
+                    <button class="customer-action">
+                        Buat Simulasi Penawaran
+                    </button>
+
+                </form>
+
+                <div class="customer-result"
+                     id="quotationResult"></div>
+            `
+        },
+
+        partnership: {
+            title: "Business Partnership",
+            html: `
+                <form class="customer-form" id="partnershipForm">
+
+                    <label>
+                        Nama perusahaan simulasi
+                        <input name="company" required>
+                    </label>
+
+                    <label>
+                        Jenis kerja sama
+                        <select name="type">
+                            <option>Distributor</option>
+                            <option>Importir</option>
+                            <option>Pemasok</option>
+                            <option>Riset dan pendidikan</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Negara
+                        <input name="country" required>
+                    </label>
+
+                    <label>
+                        Rencana kerja sama
+                        <textarea name="description"
+                                  required></textarea>
+                    </label>
+
+                    <button class="customer-action">
+                        Buat Simulasi Pengajuan
+                    </button>
+
+                </form>
+
+                <div class="customer-result"
+                     id="partnershipResult"></div>
+            `
+        },
+
+        tracking: {
+            title: "Shipment Tracking",
+            html: `
+                <form class="customer-form" id="trackingForm">
+
+                    <p>Gunakan kode demonstrasi: ARO-2026-001</p>
+
+                    <label>
+                        Nomor pengiriman
+                        <input name="tracking"
+                               placeholder="ARO-2026-001"
+                               required>
+                    </label>
+
+                    <button class="customer-action">
+                        Lacak Pengiriman
+                    </button>
+
+                </form>
+
+                <div class="customer-result"
+                     id="trackingResult"></div>
+            `
+        },
+
+        catalogue: {
+            title: "Botanical Product Catalogue",
+            html: `
+                <div class="customer-faq">
+
+                    ${commodities.map((product, index) => `
+                        <details>
+                            <summary>
+                                ${String(index + 1).padStart(2, "0")}
+                                — ${product}
+                            </summary>
+
+                            <p>
+                                Informasi lengkap mengenai karakteristik,
+                                budidaya, pengolahan, dan pemanfaatan
+                                ${product} tersedia pada ensiklopedia botani.
+                            </p>
+                        </details>
+                    `).join("")}
+
+                </div>
+
+                <br>
+
+                <a href="#encyclopedia" class="customer-action">
+                    Buka Ensiklopedia
+                </a>
+            `
+        },
+
+        faq: {
+            title: "Help Center & FAQ",
+            html: `
+                <div class="customer-faq">
+
+                    <details>
+                        <summary>Apa itu Aromandala Global?</summary>
+                        <p>
+                            Perusahaan simulasi akademis yang berfokus
+                            pada informasi komoditas botani dan
+                            analisis data ekspor Indonesia.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Dari mana sumber data ekspor?</summary>
+                        <p>
+                            Data bersumber dari Badan Pusat Statistik
+                            Indonesia periode 2012–2025.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Apa saja komoditas yang tersedia?</summary>
+                        <p>${commodities.join(", ")}.</p>
+                    </details>
+
+                    <details>
+                        <summary>Apakah data merupakan penjualan perusahaan?</summary>
+                        <p>
+                            Tidak. Data merupakan statistik ekspor
+                            nasional Indonesia, bukan transaksi perusahaan.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Apakah pemesanan dapat dilakukan?</summary>
+                        <p>
+                            Tidak. Seluruh layanan transaksi
+                            merupakan simulasi akademis.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Bagaimana mengakses analisis ekspor?</summary>
+                        <p>
+                            Buka menu Data Intelijen untuk melihat
+                            grafik, statistik, dan tabel ekspor.
+                        </p>
+                    </details>
+
+                </div>
+            `
+        }
+    };
+
+    function getChatReply(message) {
+
+        const text = message.toLowerCase();
+
+        if (/halo|hai|hello|selamat/.test(text)) {
+            return "Selamat datang. Apa informasi yang Anda butuhkan?";
+        }
+
+        if (/harga|penawaran|quotation|rfq/.test(text)) {
+            return "Silakan buka Request for Quotation untuk membuat simulasi permintaan penawaran.";
+        }
+
+        if (/produk|komoditas|rempah|jahe|kunyit/.test(text)) {
+            return "Katalog kami mencakup " +
+                   commodities.join(", ") + ".";
+        }
+
+        if (/bps|data|statistik/.test(text)) {
+            return "Data bersumber dari BPS Indonesia periode 2012–2025 dan tersedia pada menu Data Intelijen.";
+        }
+
+        if (/mitra|kerja sama|partnership/.test(text)) {
+            return "Silakan buka Business Partnership untuk membuat simulasi pengajuan kemitraan.";
+        }
+
+        if (/kirim|tracking|pengiriman/.test(text)) {
+            return "Gunakan Shipment Tracking dengan kode demonstrasi ARO-2026-001.";
+        }
+
+        if (/ekspor|negara|pasar/.test(text)) {
+            return "Informasi negara tujuan ekspor tersedia pada menu Pasar Global dan Data Intelijen.";
+        }
+
+        return "Maaf, pertanyaan tersebut belum tersedia dalam sistem bantuan otomatis. Silakan buka Help Center.";
+    }
+
+    function appendChat(message, isUser = false) {
+
+        const chat = document.getElementById("customerChat");
+
+        if (!chat) return;
+
+        const element = document.createElement("div");
+
+        element.className =
+            "customer-message" + (isUser ? " user" : "");
+
+        element.textContent = message;
+
+        chat.appendChild(element);
+        chat.scrollTop = chat.scrollHeight;
+    }
+
+    function bindServiceEvents(service) {
+
+        if (service === "chat") {
+
+            document.getElementById("customerChatForm")
+                .addEventListener("submit", event => {
+
+                    event.preventDefault();
+
+                    const input =
+                        document.getElementById("customerChatInput");
+
+                    const message = input.value.trim();
+
+                    if (!message) return;
+
+                    appendChat(message, true);
+                    appendChat(getChatReply(message));
+
+                    input.value = "";
+                });
+        }
+
+        if (service === "quotation") {
+
+            document.getElementById("quotationForm")
+                .addEventListener("submit", event => {
+
+                    event.preventDefault();
+
+                    const data = new FormData(event.target);
+
+                    document.getElementById("quotationResult")
+                        .textContent =
+                            "Simulasi RFQ berhasil dibuat. " +
+                            "Komoditas: " + data.get("product") +
+                            " | Jumlah: " + data.get("quantity") +
+                            " kg | Tujuan: " + data.get("country") +
+                            ". Tidak ada permintaan yang dikirim ke perusahaan.";
+                });
+        }
+
+        if (service === "partnership") {
+
+            document.getElementById("partnershipForm")
+                .addEventListener("submit", event => {
+
+                    event.preventDefault();
+
+                    const data = new FormData(event.target);
+
+                    document.getElementById("partnershipResult")
+                        .textContent =
+                            "Simulasi pengajuan kerja sama berhasil dibuat. " +
+                            "Jenis: " + data.get("type") +
+                            " | Negara: " + data.get("country") +
+                            ". Pengajuan tidak dikirim ke pihak eksternal.";
+                });
+        }
+
+        if (service === "tracking") {
+
+            document.getElementById("trackingForm")
+                .addEventListener("submit", event => {
+
+                    event.preventDefault();
+
+                    const data = new FormData(event.target);
+
+                    const code = String(data.get("tracking"))
+                        .trim()
+                        .toUpperCase();
+
+                    const result =
+                        document.getElementById("trackingResult");
+
+                    if (code === "ARO-2026-001") {
+
+                        result.innerHTML = `
+                            <strong>HASIL SIMULASI PENGIRIMAN</strong>
+                            <p>Nomor: ARO-2026-001</p>
+                            <p>Komoditas: Jahe</p>
+                            <p>Asal: Indonesia</p>
+                            <p>Tujuan: Singapura</p>
+                            <p>✓ Pengajuan diterima</p>
+                            <p>✓ Pengemasan selesai</p>
+                            <p>● Dalam perjalanan</p>
+                            <p>○ Tiba di tujuan</p>
+                        `;
+
+                    } else {
+
+                        result.textContent =
+                            "Nomor tidak ditemukan. Gunakan ARO-2026-001.";
+                    }
+                });
+        }
+    }
+
+    document.querySelectorAll(".customer-card")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const service = button.dataset.service;
+                const selected = services[service];
+
+                if (!selected) return;
+
+                title.textContent = selected.title;
+                content.innerHTML = selected.html;
+
+                panel.hidden = false;
+
+                bindServiceEvents(service);
+
+                panel.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            });
+        });
+
+    close.addEventListener("click", () => {
+        panel.hidden = true;
+        content.innerHTML = "";
+    });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    initializeCustomerCenter();
+});
+
+
+/* =========================================================
+   AROMANDALA GLOBAL
+   CUSTOMER SERVICE SYSTEM
+========================================================= */
+
+function initializeCustomerService() {
+
+    const modal = document.getElementById("customerModal");
+    const modalTitle = document.getElementById("customerModalTitle");
+    const modalBody = document.getElementById("customerModalBody");
+    const closeButton = document.getElementById("closeCustomerModal");
+
+    if (!modal || !modalTitle || !modalBody || !closeButton) return;
+
+    const commodities = [
+        "Jahe",
+        "Kapulaga",
+        "Kunyit",
+        "Lada",
+        "Serai",
+        "Vanili",
+        "Cengkeh",
+        "Pala",
+        "Kayu Manis"
+    ];
+
+    let previousOverflow = "";
+    let previousFocus = null;
+
+    /* =====================================================
+       MODAL SYSTEM
+    ===================================================== */
+
+    function openModal(title, content) {
+
+        previousFocus = document.activeElement;
+        previousOverflow = document.body.style.overflow;
+
+        modalTitle.textContent = title;
+        modalBody.innerHTML = content;
+
+        modal.hidden = false;
+
+        document.body.style.overflow = "hidden";
+
+        closeButton.focus();
+    }
+
+    function closeModal() {
+
+        modal.hidden = true;
+
+        document.body.style.overflow = previousOverflow;
+
+        modalBody.innerHTML = "";
+
+        previousFocus?.focus();
+    }
+
+    closeButton.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", event => {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+
+        if (modal.hidden) return;
+
+        if (event.key === "Escape") {
+            closeModal();
+        }
+
+        if (event.key === "Tab") {
+
+            const elements = [...modal.querySelectorAll(
+                'button, input, select, textarea, a[href], summary'
+            )].filter(element =>
+                !element.disabled && element.getClientRects().length
+            );
+
+            const first = elements[0];
+            const last = elements[elements.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last?.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first?.focus();
+            }
+        }
+    });
+
+    /* =====================================================
+       CUSTOMER SERVICE CHATBOT
+    ===================================================== */
+
+    function openChat() {
+
+        openModal("Aromandala Virtual Assistant", `
+
+            <p class="customer-note">
+                Asisten otomatis berbasis kata kunci.
+                Bukan layanan petugas langsung.
+                Jangan masukkan informasi pribadi.
+            </p>
+
+            <div class="customer-chat-box" id="customerChatBox"
+                role="log" aria-live="polite">
+
+                <div class="customer-message bot">
+                    Selamat datang di Aromandala Global.
+                    Saya dapat membantu memberikan informasi
+                    mengenai komoditas, data BPS, ekspor,
+                    penawaran, dan kemitraan bisnis.
+                </div>
+
+            </div>
+
+            <form class="customer-chat-input" id="customerChatForm">
+
+                <input
+                    type="text"
+                    id="customerChatText"
+                    placeholder="Ketik pertanyaan Anda..."
+                    aria-label="Pertanyaan"
+                    maxlength="500"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" class="customer-submit">
+                    Kirim
+                </button>
+
+            </form>
+        `);
+
+        const chatBox = document.getElementById("customerChatBox");
+        const chatForm = document.getElementById("customerChatForm");
+        const chatInput = document.getElementById("customerChatText");
+
+        function addMessage(message, type) {
+
+            const element = document.createElement("div");
+
+            element.className = `customer-message ${type}`;
+            element.textContent = message;
+
+            chatBox.appendChild(element);
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function getReply(message) {
+
+            const text = message.toLowerCase();
+
+            if (/harga|price|penawaran|quotation/.test(text)) {
+
+                return "Silakan gunakan Request for Quotation untuk membuat simulasi permintaan penawaran komoditas. Website ini tidak menyediakan harga jual aktual.";
+
+            }
+
+            if (/produk|komoditas|katalog|product/.test(text)) {
+
+                return "Katalog kami mencakup sembilan komoditas: " +
+                    commodities.join(", ") +
+                    ". Informasi lengkap tersedia pada menu Ensiklopedia.";
+
+            }
+
+            const selectedProduct = commodities.find(product =>
+                text.includes(product.toLowerCase())
+            );
+
+            if (selectedProduct) {
+
+                return selectedProduct +
+                    " merupakan salah satu komoditas dalam katalog Aromandala Global. Silakan buka Ensiklopedia untuk melihat karakteristik, pengolahan, dan pemanfaatannya.";
+
+            }
+
+            if (/bps|statistik|data|fob/.test(text)) {
+
+                return "Data ekspor bersumber dari Badan Pusat Statistik Indonesia periode 2012–2025. Data tersebut merupakan statistik nasional, bukan transaksi perusahaan.";
+
+            }
+
+            if (/kerja sama|kerjasama|mitra|partnership/.test(text)) {
+
+                return "Silakan gunakan Business Partnership untuk membuat simulasi pengajuan kerja sama bisnis.";
+
+            }
+
+            if (/pengiriman|resi|tracking|shipment/.test(text)) {
+
+                return "Gunakan Shipment Tracking dengan nomor demonstrasi AGM-DEMO-001, AGM-DEMO-002, atau AGM-DEMO-003.";
+
+            }
+
+            if (/negara|pasar|market|ekspor/.test(text)) {
+
+                return "Informasi negara tujuan dan statistik ekspor tersedia pada menu Pasar Global serta Data Intelijen.";
+
+            }
+
+            if (/halo|hai|hello|selamat/.test(text)) {
+
+                return "Selamat datang! Silakan tanyakan mengenai produk, data ekspor, penawaran, atau kemitraan.";
+
+            }
+
+            if (/terima kasih|thanks/.test(text)) {
+
+                return "Terima kasih telah menggunakan pusat layanan Aromandala Global.";
+
+            }
+
+            return "Maaf, pertanyaan tersebut belum tersedia dalam sistem. Coba tanyakan mengenai produk, BPS, ekspor, penawaran, kemitraan, atau pengiriman.";
+
+        }
+
+        chatForm.addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            const message = chatInput.value.trim();
+
+            if (!message) return;
+
+            addMessage(message, "user");
+
+            chatInput.value = "";
+
+            addMessage(getReply(message), "bot");
+
+            chatInput.focus();
+        });
+    }
+
+    /* =====================================================
+       REQUEST FOR QUOTATION
+    ===================================================== */
+
+    function openQuotation() {
+
+        openModal("Request for Quotation", `
+
+            <form class="customer-form" id="quotationForm">
+
+                <p class="customer-note">
+                    Formulir demonstrasi. Gunakan informasi
+                    perusahaan fiktif.
+                </p>
+
+                <div>
+                    <label for="rfqCompany">Nama Perusahaan</label>
+                    <input id="rfqCompany" type="text"
+                        placeholder="PT Contoh Global"
+                        maxlength="100" required>
+                </div>
+
+                <div>
+                    <label for="rfqProduct">Komoditas</label>
+
+                    <select id="rfqProduct" required>
+
+                        ${commodities.map(product =>
+                            `<option value="${product}">
+                                ${product}
+                            </option>`
+                        ).join("")}
+
+                    </select>
+                </div>
+
+                <div>
+                    <label for="rfqQuantity">Jumlah Kebutuhan (kg)</label>
+
+                    <input id="rfqQuantity" type="number"
+                        min="1" max="100000000"
+                        step="any" placeholder="1000" required>
+                </div>
+
+                <div>
+                    <label for="rfqCountry">Negara Tujuan</label>
+
+                    <input id="rfqCountry" type="text"
+                        placeholder="Singapura"
+                        maxlength="100" required>
+                </div>
+
+                <div>
+                    <label for="rfqNote">Spesifikasi Tambahan</label>
+
+                    <textarea id="rfqNote"
+                        maxlength="500"
+                        placeholder="Kualitas, kemasan, dan kebutuhan lainnya">
+                    </textarea>
+                </div>
+
+                <button type="submit" class="customer-submit">
+                    Buat Permintaan Penawaran
+                </button>
+
+            </form>
+
+            <div class="customer-result"
+                id="quotationResult" role="status"></div>
+        `);
+
+        document.getElementById("quotationForm")
+            .addEventListener("submit", event => {
+
+                event.preventDefault();
+
+                const company =
+                    document.getElementById("rfqCompany").value.trim();
+
+                const product =
+                    document.getElementById("rfqProduct").value;
+
+                const quantity =
+                    document.getElementById("rfqQuantity").value;
+
+                const country =
+                    document.getElementById("rfqCountry").value.trim();
+
+                const note =
+                    document.getElementById("rfqNote").value.trim();
+
+                const reference = "RFQ-" + Date.now().toString(36).toUpperCase();
+
+                document.getElementById("quotationResult").textContent =
+                    `PERMINTAAN PENAWARAN SIMULASI
+
+Nomor Referensi: ${reference}
+Perusahaan: ${company}
+Komoditas: ${product}
+Jumlah: ${quantity} kg
+Negara Tujuan: ${country}
+Spesifikasi: ${note || "-"}
+
+Status: Simulasi berhasil dibuat.
+
+Permintaan ini tidak dikirim kepada perusahaan dan tidak menghasilkan transaksi.`;
+
+            });
+    }
+
+    /* =====================================================
+       BUSINESS PARTNERSHIP
+    ===================================================== */
+
+    function openPartnership() {
+
+        openModal("Business Partnership", `
+
+            <form class="customer-form" id="partnershipForm">
+
+                <p class="customer-note">
+                    Gunakan identitas perusahaan fiktif
+                    untuk simulasi pengajuan kemitraan.
+                </p>
+
+                <div>
+                    <label for="partnerCompany">Nama Perusahaan</label>
+
+                    <input id="partnerCompany" type="text"
+                        maxlength="100"
+                        placeholder="PT Contoh International"
+                        required>
+                </div>
+
+                <div>
+                    <label for="partnerCountry">Negara</label>
+
+                    <input id="partnerCountry" type="text"
+                        maxlength="100"
+                        placeholder="Indonesia" required>
+                </div>
+
+                <div>
+                    <label for="partnerType">Jenis Kerja Sama</label>
+
+                    <select id="partnerType" required>
+                        <option>Distributor</option>
+                        <option>Importir</option>
+                        <option>Pemasok Komoditas</option>
+                        <option>Riset dan Pengembangan</option>
+                        <option>Logistik</option>
+                        <option>Lainnya</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="partnerDescription">
+                        Deskripsi Kerja Sama
+                    </label>
+
+                    <textarea id="partnerDescription"
+                        maxlength="1000"
+                        placeholder="Jelaskan rencana kerja sama..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="customer-submit">
+                    Buat Pengajuan Kemitraan
+                </button>
+
+            </form>
+
+            <div class="customer-result"
+                id="partnershipResult" role="status"></div>
+        `);
+
+        document.getElementById("partnershipForm")
+            .addEventListener("submit", event => {
+
+                event.preventDefault();
+
+                const company =
+                    document.getElementById("partnerCompany").value.trim();
+
+                const country =
+                    document.getElementById("partnerCountry").value.trim();
+
+                const type =
+                    document.getElementById("partnerType").value;
+
+                const description =
+                    document.getElementById("partnerDescription").value.trim();
+
+                const reference = "BIZ-" + Date.now().toString(36).toUpperCase();
+
+                document.getElementById("partnershipResult").textContent =
+                    `PENGAJUAN KEMITRAAN SIMULASI
+
+Nomor Referensi: ${reference}
+Perusahaan: ${company}
+Negara: ${country}
+Jenis Kemitraan: ${type}
+Deskripsi: ${description}
+
+Status: Simulasi berhasil dibuat.
+
+Pengajuan ini hanya demonstrasi dan tidak dikirim kepada perusahaan.`;
+
+            });
+    }
+
+    /* =====================================================
+       SHIPMENT TRACKING
+    ===================================================== */
+
+    function openTracking() {
+
+        const shipments = {
+
+            "AGM-DEMO-001": {
+                product: "Jahe",
+                destination: "Singapura",
+                status: "Dalam Pengiriman",
+                location: "Transit Internasional"
+            },
+
+            "AGM-DEMO-002": {
+                product: "Cengkeh",
+                destination: "India",
+                status: "Persiapan Pengiriman",
+                location: "Gudang Simulasi Indonesia"
+            },
+
+            "AGM-DEMO-003": {
+                product: "Kayu Manis",
+                destination: "Belanda",
+                status: "Pengiriman Selesai",
+                location: "Negara Tujuan"
+            }
+        };
+
+        openModal("Shipment Tracking", `
+
+            <form class="customer-form" id="trackingForm">
+
+                <p class="customer-note">
+                    Gunakan salah satu nomor pengiriman demonstrasi:
+                    AGM-DEMO-001, AGM-DEMO-002, AGM-DEMO-003.
+                </p>
+
+                <div>
+
+                    <label for="trackingNumber">
+                        Nomor Pengiriman
+                    </label>
+
+                    <input id="trackingNumber"
+                        type="text"
+                        maxlength="50"
+                        placeholder="AGM-DEMO-001"
+                        required>
+
+                </div>
+
+                <button type="submit" class="customer-submit">
+                    Lacak Pengiriman
+                </button>
+
+            </form>
+
+            <div class="customer-result"
+                id="trackingResult" role="status"></div>
+        `);
+
+        document.getElementById("trackingForm")
+            .addEventListener("submit", event => {
+
+                event.preventDefault();
+
+                const number = document
+                    .getElementById("trackingNumber")
+                    .value.trim().toUpperCase();
+
+                const result =
+                    document.getElementById("trackingResult");
+
+                const shipment = Object.hasOwn(shipments, number)
+                    ? shipments[number]
+                    : null;
+
+                if (!shipment) {
+
+                    result.textContent =
+                        "Nomor pengiriman tidak ditemukan. Gunakan nomor demonstrasi yang tersedia.";
+
+                    return;
+                }
+
+                result.textContent =
+                    `SHIPMENT TRACKING — SIMULASI
+
+Nomor Pengiriman: ${number}
+Komoditas: ${shipment.product}
+Negara Tujuan: ${shipment.destination}
+Lokasi: ${shipment.location}
+Status: ${shipment.status}
+
+Informasi ini merupakan data fiktif, bukan pelacakan pengiriman aktual.`;
+
+            });
+    }
+
+    /* =====================================================
+       HELP CENTER & FAQ
+    ===================================================== */
+
+    function openFAQ() {
+
+        const questions = [
+
+            {
+                question: "Apa itu Aromandala Global?",
+                answer: "Aromandala Global merupakan perusahaan simulasi berbasis website yang menyajikan informasi komoditas botani dan analisis statistik ekspor Indonesia."
+            },
+
+            {
+                question: "Dari mana sumber data ekspor?",
+                answer: "Data berasal dari Badan Pusat Statistik Indonesia mengenai ekspor tanaman obat, aromatik, dan rempah-rempah tahun 2012–2025."
+            },
+
+            {
+                question: "Apa saja komoditas yang tersedia?",
+                answer: commodities.join(", ") + "."
+            },
+
+            {
+                question: "Apakah saya dapat membeli produk?",
+                answer: "Tidak. Website ini merupakan proyek akademik. Seluruh layanan penawaran bersifat simulasi."
+            },
+
+            {
+                question: "Bagaimana cara meminta penawaran?",
+                answer: "Buka Request for Quotation, pilih komoditas, isi jumlah kebutuhan dan negara tujuan, kemudian buat permintaan simulasi."
+            },
+
+            {
+                question: "Bagaimana cara melacak pengiriman?",
+                answer: "Buka Shipment Tracking dan masukkan nomor AGM-DEMO-001, AGM-DEMO-002, atau AGM-DEMO-003."
+            },
+
+            {
+                question: "Apa yang dimaksud nilai FOB?",
+                answer: "FOB adalah Free on Board. Dalam statistik ekspor, nilai FOB menunjukkan nilai barang ekspor hingga titik penyerahan di pelabuhan keberangkatan, tanpa biaya angkut internasional dan asuransi setelahnya."
+            },
+
+            {
+                question: "Apakah data BPS merupakan penjualan perusahaan?",
+                answer: "Tidak. Data BPS merupakan statistik ekspor nasional Indonesia, bukan transaksi Aromandala Global."
+            },
+
+            {
+                question: "Apakah pengajuan disimpan atau dikirim?",
+                answer: "Tidak. Formulir hanya menghasilkan ringkasan sementara di browser tanpa mengirimkan data ke server."
+            }
+
+        ];
+
+        openModal("Help Center & FAQ", `
+
+            <div class="customer-faq">
+
+                ${questions.map(item => `
+
+                    <details>
+
+                        <summary>${item.question}</summary>
+
+                        <p>${item.answer}</p>
+
+                    </details>
+
+                `).join("")}
+
+            </div>
+
+        `);
+    }
+
+    /* =====================================================
+       SERVICE BUTTON HANDLER
+    ===================================================== */
+
+    document.querySelectorAll(".customer-btn[data-service]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                switch (button.dataset.service) {
+
+                    case "chat":
+                        openChat();
+                        break;
+
+                    case "quotation":
+                        openQuotation();
+                        break;
+
+                    case "partnership":
+                        openPartnership();
+                        break;
+
+                    case "tracking":
+                        openTracking();
+                        break;
+
+                    case "faq":
+                        openFAQ();
+                        break;
+
+                }
+
+            });
+
+        });
+
+}
+
+/* =========================================================
+   INITIALIZE CUSTOMER SERVICE
+========================================================= */
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeCustomerService
+    );
+
+} else {
+
+    initializeCustomerService();
+
+}
