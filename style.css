@@ -4245,6 +4245,602 @@ main > section.page-active {
         transform: translateY(0);
     }
 }
+
+
+/* =========================================================
+   CUSTOMER CENTER
+========================================================= */
+
+.customer-section {
+    padding: 100px 0;
+    color: var(--text, #edf4ee);
+}
+
+.customer-heading {
+    max-width: 750px;
+    margin-bottom: 40px;
+}
+
+.customer-eyebrow {
+    color: #c6a56a;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.customer-heading h2 {
+    font-size: clamp(36px, 6vw, 64px);
+    margin: 15px 0;
+    line-height: 1.1;
+}
+
+.customer-heading p {
+    color: #9cafa2;
+    line-height: 1.8;
+}
+
+.customer-status {
+    display: inline-block;
+    margin-top: 18px;
+    color: #c6ff4d;
+    font-size: 12px;
+}
+
+.customer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.customer-card {
+    position: relative;
+    background: #111c16;
+    border: 1px solid #293c30;
+    border-radius: 18px;
+    padding: 28px;
+    text-align: left;
+    color: #edf4ee;
+    cursor: pointer;
+    font: inherit;
+    transition: 0.3s ease;
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.customer-card:hover {
+    transform: translateY(-5px);
+    border-color: #c6ff4d;
+    background: #16251c;
+}
+
+.customer-number {
+    font-family: "DM Mono", monospace;
+    font-size: 13px;
+    color: #c6a56a;
+    margin-bottom: 22px;
+}
+
+.customer-card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.customer-card p {
+    font-size: 14px;
+    color: #9cafa2;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.customer-link {
+    color: #c6ff4d;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: auto;
+}
+
+.customer-panel {
+    margin-top: 30px;
+    padding: 30px;
+    background: #111c16;
+    color: #edf4ee;
+    border: 1px solid #34483b;
+    border-radius: 18px;
+}
+
+.customer-panel[hidden] {
+    display: none !important;
+}
+
+.customer-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.customer-panel-header h3 {
+    color: #c6ff4d;
+    font-size: 24px;
+}
+
+#closeCustomerPanel {
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.customer-form {
+    display: grid;
+    gap: 16px;
+}
+
+.customer-form label {
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.customer-form input,
+.customer-form select,
+.customer-form textarea {
+    width: 100%;
+    padding: 14px;
+    background: #080d0b;
+    color: #edf4ee;
+    border: 1px solid #34483b;
+    border-radius: 8px;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.customer-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.customer-action {
+    display: inline-block;
+    padding: 14px 22px;
+    background: #c6ff4d;
+    color: #080d0b;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.customer-result {
+    margin-top: 15px;
+    color: #c6ff4d;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.customer-chat {
+    min-height: 180px;
+    max-height: 350px;
+    overflow-y: auto;
+    background: #080d0b;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 18px;
+}
+
+.customer-message {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    background: #1b2b21;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.customer-message.user {
+    background: #34452a;
+    text-align: right;
+}
+
+.customer-faq details {
+    padding: 18px 0;
+    border-bottom: 1px solid #34483b;
+}
+
+.customer-faq summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.customer-faq p {
+    margin-top: 12px;
+    color: #9cafa2;
+    line-height: 1.8;
+}
+
+.customer-disclaimer {
+    margin-top: 35px;
+    padding: 20px;
+    border-left: 3px solid #c6a56a;
+    color: #9cafa2;
+    background: #111c16;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media (max-width: 1000px) {
+    .customer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .customer-section {
+        padding: 65px 0;
+    }
+
+    .customer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .customer-card {
+        padding: 22px;
+        min-height: 190px;
+    }
+
+    .customer-panel {
+        padding: 18px;
+    }
+}
+
+
+/* =========================================================
+   AROMANDALA GLOBAL
+   CUSTOMER SERVICE CENTER
+========================================================= */
+
+.customer-section {
+    padding: 100px 0 80px;
+    background: #080d0b;
+    color: #f1f5f2;
+}
+
+.customer-header {
+    max-width: 760px;
+    margin-bottom: 45px;
+}
+
+.customer-eyebrow {
+    color: #c6ff4d;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.customer-header h2 {
+    font-size: clamp(32px, 5vw, 58px);
+    margin: 15px 0;
+    line-height: 1.2;
+}
+
+.customer-header p {
+    color: #9caea3;
+    line-height: 1.8;
+}
+
+.customer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.customer-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px;
+    border: 1px solid #293b30;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #142119, #0c1510);
+    transition: transform .3s, border-color .3s;
+}
+
+.customer-card:hover {
+    transform: translateY(-5px);
+    border-color: #c6ff4d;
+}
+
+.customer-number {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #c6a56a;
+}
+
+.customer-card h3 {
+    font-size: 23px;
+    margin: 18px 0 12px;
+    color: #f1f5f2;
+}
+
+.customer-card p {
+    color: #9caea3;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.customer-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: auto;
+    padding: 12px 20px;
+    border: 1px solid #c6ff4d;
+    border-radius: 8px;
+    background: transparent;
+    color: #c6ff4d;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.customer-btn:hover {
+    background: #c6ff4d;
+    color: #080d0b;
+}
+
+.customer-disclaimer {
+    margin-top: 35px;
+    padding: 24px;
+    background: #111c16;
+    border-left: 3px solid #c6a56a;
+    border-radius: 8px;
+}
+
+.customer-disclaimer strong {
+    color: #c6a56a;
+}
+
+.customer-disclaimer p {
+    margin-top: 8px;
+    color: #9caea3;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+/* CUSTOMER MODAL */
+
+.customer-modal[hidden] {
+    display: none !important;
+}
+
+.customer-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .78);
+    backdrop-filter: blur(8px);
+}
+
+.customer-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 35px;
+    background: #111c16;
+    color: #f1f5f2;
+    border: 1px solid #35493b;
+    border-radius: 20px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .5);
+}
+
+.customer-modal-content h2 {
+    color: #c6ff4d;
+    margin: 0 30px 25px 0;
+    font-size: 26px;
+}
+
+.customer-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* SERVICE FORM */
+
+.customer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.customer-form label {
+    display: block;
+    color: #b8c8be;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.customer-form input,
+.customer-form select,
+.customer-form textarea,
+.customer-chat-input input {
+    width: 100%;
+    min-width: 0;
+    padding: 13px;
+    box-sizing: border-box;
+    background: #080d0b;
+    color: #f1f5f2;
+    border: 1px solid #35493b;
+    border-radius: 8px;
+    font: inherit;
+    outline: none;
+}
+
+.customer-form input:focus,
+.customer-form select:focus,
+.customer-form textarea:focus,
+.customer-chat-input input:focus {
+    border-color: #c6ff4d;
+}
+
+.customer-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.customer-submit {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #c6ff4d;
+    color: #080d0b;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.customer-note {
+    color: #9caea3;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.customer-result {
+    margin-top: 20px;
+    padding: 20px;
+    background: #0b1510;
+    border: 1px solid #35493b;
+    border-radius: 10px;
+    color: #d1e5d6;
+    line-height: 1.8;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.customer-result:empty {
+    display: none;
+}
+
+/* CHATBOT */
+
+.customer-chat-box {
+    height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+    background: #080d0b;
+    border-radius: 12px;
+    border: 1px solid #293b30;
+}
+
+.customer-message {
+    max-width: 85%;
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.customer-message.bot {
+    align-self: flex-start;
+    background: #1b2b20;
+    color: #e4eee7;
+}
+
+.customer-message.user {
+    align-self: flex-end;
+    background: #c6ff4d;
+    color: #080d0b;
+}
+
+.customer-chat-input {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.customer-chat-input input {
+    flex: 1;
+}
+
+/* FAQ */
+
+.customer-faq details {
+    margin-bottom: 12px;
+    padding: 18px;
+    border: 1px solid #35493b;
+    border-radius: 10px;
+    background: #0c1510;
+}
+
+.customer-faq summary {
+    cursor: pointer;
+    color: #c6ff4d;
+    font-weight: 600;
+}
+
+.customer-faq p {
+    color: #b8c8be;
+    margin-top: 15px;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+    .customer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .customer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .customer-section {
+        padding: 70px 0 50px;
+    }
+
+    .customer-card {
+        padding: 24px;
+    }
+
+    .customer-modal {
+        padding: 12px;
+    }
+
+    .customer-modal-content {
+        padding: 25px 18px;
+    }
+
+    .customer-chat-box {
+        height: 260px;
+    }
+}
+
 /* =========================================================
    END OF AROMANDALA GLOBAL STYLESHEET
 ========================================================= */
